@@ -1,0 +1,6 @@
+{
+  "name": "Pancerny Patrol",
+  "description": "Retro gra zręcznościowa w stylu pixel art: steruj czołgiem za pomocą strzałek na klawiaturze i zestrzeliwuj nadlatujące samoloty.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
