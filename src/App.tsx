@@ -2,34 +2,9 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Tv, Volume2, VolumeX } from 'lucide-react';
 import { retroAudio } from './audio/retroAudio';
 import { GameCanvas, TouchInputState } from './game/GameCanvas';
-import { GameState, HudSnapshot, PowerUpKind } from './game/types';
+import { GameState, HudSnapshot } from './game/types';
 
-const HIGH_SCORE_STORAGE_KEY = 'pancerny_patrol_high_score_v1';
-
-function readStoredHighScore(): number {
-  try {
-    const raw = localStorage.getItem(HIGH_SCORE_STORAGE_KEY);
-    const parsed = raw ? parseInt(raw, 10) : 0;
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
-  } catch {
-    return 0;
-  }
-}
-
-function writeStoredHighScore(score: number): void {
-  try {
-    localStorage.setItem(HIGH_SCORE_STORAGE_KEY, String(score));
-  } catch {
-    // Ignore storage errors in restricted contexts
-  }
-}
-
-function formatPowerUpLabel(kind: PowerUpKind | null): string {
-  if (kind === 'rapid') return 'Szybki ogień';
-  if (kind === 'triple') return 'Potrójne działo';
-  if (kind === 'repair') return 'Naprawa';
-  return '';
-}
+import { calculateAccuracy, formatPowerUpLabel, readStoredHighScore, writeStoredHighScore } from './game/helpers';
 
 export default function App() {
   const [gameState, setGameState] = useState<GameState>('TITLE_MENU');
@@ -144,10 +119,7 @@ export default function App() {
     touchInputRef.current[key] = active;
   };
 
-  const accuracyPct =
-    hud.shotsFired > 0
-      ? Math.min(100, Math.round((hud.shotsHit / hud.shotsFired) * 100))
-      : 0;
+  const accuracyPct = calculateAccuracy(hud.shotsHit, hud.shotsFired);
 
   return (
     <div className="min-h-screen bg-[#0d1321] text-slate-100 flex flex-col items-center justify-between px-4 py-4 md:px-8 md:py-5">

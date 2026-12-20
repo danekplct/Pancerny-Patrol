@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { retroAudio } from '../audio/retroAudio';
+import { selectPlaneKind } from './helpers';
 import {
   drawBombSprite,
   drawCloudSprite,
@@ -16,7 +17,6 @@ import {
   HudSnapshot,
   Particle,
   Plane,
-  PlaneKind,
   PowerUpCrate,
   PowerUpKind,
   Star,
@@ -352,12 +352,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const dir: 1 | -1 = Math.random() < 0.5 ? 1 : -1;
       const roll = Math.random();
 
-      let kind: PlaneKind = 'scout';
-      if (s.wave >= 3 && roll > 0.72) {
-        kind = 'bomber';
-      } else if (s.wave >= 2 && roll > 0.45) {
-        kind = 'jet';
-      }
+      const kind = selectPlaneKind(s.wave, roll);
 
       const waveSpeedBonus = 1 + Math.min(0.65, (s.wave - 1) * 0.08);
 
