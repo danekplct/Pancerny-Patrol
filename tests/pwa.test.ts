@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const html = readFileSync('index.html', 'utf8');
-const manifest = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8'));
+const manifest = JSON.parse(readFileSync('public/manifest.json', 'utf8'));
 
 test('PWA obsługuje obie orientacje i samodzielny tryb aplikacji', () => {
   assert.equal(manifest.display, 'standalone');
@@ -11,7 +11,7 @@ test('PWA obsługuje obie orientacje i samodzielny tryb aplikacji', () => {
   assert.equal(manifest.start_url, '/');
   assert.equal(manifest.scope, '/');
   assert.match(html, /viewport-fit=cover/);
-  assert.match(html, /rel="manifest" href="\/manifest.webmanifest"/);
+  assert.match(html, /rel="manifest" href="\/manifest.json"/);
 });
 
 function checkPng(path: string, size: number) {

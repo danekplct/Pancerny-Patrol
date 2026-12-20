@@ -15,7 +15,7 @@ async function listFiles(dir, prefix = '') {
 }
 
 const files = await listFiles(dist);
-if (!files.includes('index.html') || !files.includes('manifest.webmanifest')) {
+if (!files.includes('index.html') || !files.includes('manifest.json')) {
   throw new Error('Production app shell is incomplete');
 }
 const template = await readFile(new URL('./sw-template.js', import.meta.url), 'utf8');
@@ -25,6 +25,9 @@ for (const file of files) {
 }
 
 const revision = hash.digest('hex').slice(0, 20);
+const html = await readFile(join(dist, 'index.html'), 'utf8');
+if (!html.includes('__PATROL_BUILD__')) throw new Error('Missing build marker in HTML');
+await writeFile(join(dist, 'index.html'), html.replace('__PATROL_BUILD__', revision));
 const worker = template
   .replace('__CACHE_NAME__', JSON.stringify('pancerny-patrol-' + revision))
   .replace('__PRECACHE_URLS__', JSON.stringify(files.map(file => '/' + file)));
