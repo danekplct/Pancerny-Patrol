@@ -53,7 +53,7 @@ Utwórz aplikację na podstawie repozytorium i gałęzi `main`.
 
 | Ustawienie | Wartość |
 | --- | --- |
-| Build Pack | Nixpacks |
+| Build Pack | Railpack |
 | Typ strony | Static site |
 | Base Directory | `/` |
 | Install Command | `npm ci` |
@@ -75,3 +75,20 @@ i Cloudflare Tunnel zamiast bezpośrednio publikowanego portu kontenera.
 
 GitHub Actions sprawdza typy, testy i kompilację na Node.js 22 i 24
 przy zmianach w gałęzi głównej i pull requestach.
+
+## iPhone / iPad (PWA)
+
+W Safari otwórz grę, wybierz Udostępnij → Dodaj do ekranu początkowego
+i włącz „Otwórz jako aplikację internetową”, jeśli opcja jest dostępna.
+Gra używa własnej ikony, działa w trybie standalone i obsługuje obie
+orientacje ekranu. W poziomie przyciski jazdy znajdują się po lewej,
+a celowanie i ogień po prawej stronie pola bitwy.
+
+Po pierwszej pełnej wizycie przez HTTPS i zakończeniu instalacji service
+workera gra może również uruchamiać się offline (fonty zastępcze mogą
+wyglądać inaczej). Pamięć offline zależy od polityki przeglądarki.
+Każdy build ma osobną wersję cache; SW nie wymusza przełączenia podczas
+trwającej rozgrywki. W przypadku aktualizacji zamknij wszystkie otwarte
+okna gry i uruchom ją ponownie. Aby odświeżyć starą ikonę, usuń skrót
+i dodaj go ponownie. W iOS zapis rekordów jest związany z pamięcią
+konkretnej aplikacji/przeglądarki.
